@@ -4,15 +4,13 @@
 
 <h1 align="center">ClaudeSwitcher</h1>
 
-<p align="center">Claude Code를 더 편하게 쓰는 Windows 데스크탑 앱</p>
+<p align="center">한 계정이 한도에 걸려도 같은 Claude Code 대화를 이어가는 Windows 앱</p>
 
 <p align="center">
   <a href="https://github.com/hethek/claude-switcher-releases/releases/latest"><img alt="최신 버전" src="https://img.shields.io/github/v/release/hethek/claude-switcher-releases?style=flat-square&amp;color=d97757&amp;label=release"></a>
   <img alt="Windows 10 / 11 · x64" src="https://img.shields.io/badge/Windows-10%20%2F%2011%20%C2%B7%20x64-555555?style=flat-square">
   <img alt="Electron · Claude Agent SDK" src="https://img.shields.io/badge/Electron-Claude%20Agent%20SDK-555555?style=flat-square">
 </p>
-
-![계정은 바뀌어도, 작업은 이어지도록.](assets/hero.svg)
 
 <p align="center">
   <b><a href="https://github.com/hethek/claude-switcher-releases/releases/latest">Windows 최신 버전 다운로드 ↗</a></b>
@@ -26,7 +24,11 @@
 
 ## 여러 계정을 하나의 작업 흐름으로
 
-Claude Code를 채팅 화면에서 사용하고, 여러 Claude 계정을 오가며 같은 대화를 이어갑니다. 한도에 도달하면 세션에서 허용한 계정 중 사용할 수 있는 계정으로 전환합니다. 이어갈 수 있는 계정이 없으면 초기화를 기다린 뒤 작업을 재개할 수 있습니다.
+자동 전환이 켜져 있으면 한도에 도달했을 때 세션에서 허용한 계정 중 사용할 수 있는 계정으로 전환합니다. 이어갈 수 있는 계정이 없으면 초기화를 기다린 뒤 작업을 재개할 수 있습니다.
+
+![샘플 계정 A에서 한도에 도달한 뒤 B로 전환하여 같은 대화에서 결제 테스트를 마친 화면](assets/account-switch.png)
+
+<sub>샘플 대화에서 계정 A의 한도에 도달한 뒤 계정 B로 전환해, 같은 세션에서 결제 테스트를 마쳤습니다.</sub>
 
 | 계정과 사용량 | 대화와 작업 | 여러 세션 관리 |
 | :--- | :--- | :--- |
@@ -58,12 +60,14 @@ Claude Code를 채팅 화면에서 사용하고, 여러 Claude 계정을 오가�
 
 <sub>앱에서 캡처한 샘플 화면입니다. 개인정보와 실제 계정 사용량을 포함하지 않습니다. 밝은·어두운 화면 모드를 지원합니다.</sub>
 
+### 전체 작업 현황
+
+사이드바의 **전체 작업 현황**을 열면 승인이나 답변이 필요한 세션과 각 세션에서 진행 중인 작업을 한곳에서 확인할 수 있습니다. 앱이 받은 상태를 표시하므로 별도의 모델 호출이 필요 없습니다.
+
 <details>
 <summary><b>전체 작업 현황 화면 보기</b></summary>
 
 ![승인 대기·질문·오류·진행 중인 작업을 모아 보는 전체 작업 현황](assets/dashboard.png)
-
-승인이나 답변이 필요한 세션을 먼저 확인하고, 실행 중인 도구와 작업 목록을 볼 수 있습니다. 별도의 모델 호출 없이 앱이 관찰한 SDK 이벤트를 표시합니다.
 
 </details>
 
@@ -82,9 +86,11 @@ Claude Code를 채팅 화면에서 사용하고, 여러 Claude 계정을 오가�
 
 **예약 대상 계정**에서 계정별로 예약을 켜고 끄거나 다음 준비 시각을 확인할 수 있습니다. 예약 시각에 앱과 PC가 켜져 있어야 합니다.
 
+![서울 시간 14시 목표에 맞춰 샘플 계정 A의 다음 준비 시각이 오전 9시로 표시되고 계정 B는 제외된 리셋 예약 화면](assets/reset-schedule.png)
+
 ## 사용량 초기화권과 모델 안내
 
-- **초기화권**은 계정 사용량 화면에서 확인합니다. 사용할 수 있는 초기화권이 있으면 계정과 초기화 범위를 확인한 뒤 직접 사용할 수 있습니다.
+- **초기화권**은 계정 사용량 화면에서 확인합니다. 사용할 수 있는 초기화권이 있으면 계정과 초기화 범위를 확인한 뒤 직접 사용을 확정합니다. 자동 이어가기는 초기화권을 소모하지 않습니다.
 - **모델별 혜택**은 모델 메뉴와 입력창 위에 표시됩니다. 혜택과 안내 문구는 서버 응답에 따라 달라집니다.
 
 두 기능은 비공개 계정 API를 사용하므로 서버가 변경되면 조회나 사용이 제한될 수 있습니다.
